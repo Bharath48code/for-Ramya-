@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFFFFF">
-<title>Project RAMYA 2.0 — Final Master Edition</title>
+<title>Ramya Gift</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Figtree:wght@500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Figtree:wght@500;600;700&family=Caveat:wght@600&family=Pacifico&display=swap" rel="stylesheet">
 <style>
 /* =====================================================================
    1 · DESIGN TOKENS  (the only place colours are defined)
@@ -66,7 +66,7 @@ button:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
 main{max-width:720px;margin:0 auto;padding:22px 16px 120px;text-align:center;position:relative;z-index:1;overflow-x:clip;transition:opacity .26s var(--ease),transform .26s var(--ease)}
 main.leave{opacity:0;transform:translateY(-8px)}
 #scene{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-#fx{position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden}#fx>*{position:absolute;will-change:transform,opacity}
+#fx{position:fixed;inset:0;z-index:65;pointer-events:none;overflow:hidden}#fx>*{position:absolute;will-change:transform,opacity}
 
 /* =====================================================================
    6 · SURFACES + 7 · CHAPTER COMPONENTS
@@ -101,6 +101,28 @@ main.leave{opacity:0;transform:translateY(-8px)}
 input.code{font:700 22px var(--f-body);letter-spacing:.4em;text-align:center;width:11em;max-width:100%;padding:11px;color:var(--tx);background:#fff;border:1.5px solid var(--rp);border-radius:14px;transition:border-color .2s,box-shadow .3s}
 input.code:focus{outline:0;border-color:var(--red);box-shadow:0 0 0 5px rgba(217,108,138,.22)}
 #msg{min-height:1.8em}#msg.err{color:var(--red)}
+
+/* chapter 1 — extra life: bunting, glowing door, orbiting sparkles, one-box code entry */
+.dsheet{padding-top:clamp(54px,9vw,66px)}
+.bunt{position:absolute;left:16px;right:16px;top:14px;display:flex;justify-content:space-between;align-items:flex-start;padding-top:2px;pointer-events:none;z-index:0}
+.bunt::before{content:'';position:absolute;left:0;right:0;top:0;border-top:2px solid var(--rp)}
+.bunt i{display:block;position:relative;width:clamp(15px,4.4vw,26px);aspect-ratio:1/1.15;background:var(--c);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;animation:sway 3.4s ease-in-out infinite;animation-delay:calc(var(--i)*-.45s)}
+.dw{position:relative;width:108px;margin:6px auto 14px;animation:knock 5.5s ease-in-out infinite;transform-origin:50% 100%}
+.dw .door{margin:0}
+.aura{position:absolute;left:50%;top:50%;width:250px;height:250px;margin:-125px 0 0 -125px;border-radius:50%;background:radial-gradient(circle,rgba(244,194,215,.85),rgba(244,194,215,0) 68%);animation:pulse 3.2s ease-in-out infinite;pointer-events:none}
+.orb{position:absolute;color:var(--c);font:700 var(--s)/1 var(--f-body);animation:orb 4.6s ease-in-out infinite;animation-delay:calc(var(--i)*-.8s);pointer-events:none}
+.sticker.hey{font:400 clamp(1.15rem,4.6vw,1.5rem)/1.2 Pacifico,'Brush Script MT',cursive;letter-spacing:.12em;padding:8px 22px;border-radius:999px;transform:rotate(-2deg)}
+.sd{position:absolute;width:34px;height:34px;pointer-events:none;color:var(--rp);opacity:.7;z-index:0}
+.sd i{display:block;width:100%;height:100%;animation:sdf 5s ease-in-out infinite;animation-delay:var(--dl,0s)}
+@keyframes sdf{50%{transform:translateY(-10px) rotate(6deg)}}
+.sd.l1{left:4%;top:16%}.sd.r1{right:4%;top:20%;color:var(--pr)}.sd.l2{left:3%;top:44%;color:var(--pr)}.sd.r2{right:4%;top:48%;width:28px;height:28px}.sd.l3{left:5%;bottom:12%;color:var(--red);width:28px;height:28px}.sd.r3{right:4%;bottom:10%;color:var(--pr)}
+.cf{position:absolute;width:var(--z);height:var(--z);background:var(--c);border-radius:var(--rd);opacity:.7;pointer-events:none;animation:tw 3s ease-in-out infinite;animation-delay:calc(var(--i)*-.4s)}
+@media(max-width:560px){.sd{width:22px;height:22px;opacity:.45}.sd.r2,.sd.l3{width:20px;height:20px}.cf{opacity:.45}}
+.note{font-size:14px;color:var(--t2);margin:.2em 0 .6em}
+.dots input.code{position:absolute;inset:0;width:100%;max-width:none;padding:0;border:0;border-radius:12px;background:none;box-shadow:none;opacity:0;font-size:16px;letter-spacing:0;cursor:text;z-index:2}
+@keyframes sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+@keyframes orb{50%{transform:translateY(-11px) rotate(14deg);opacity:.55}}
+@keyframes knock{0%,84%,100%{transform:none}88%{transform:rotate(-2.5deg)}92%{transform:rotate(2.5deg)}96%{transform:rotate(-1deg)}}
 
 /* chapter 2 — cake, gift */
 .cake{display:block;width:min(290px,76vw);margin:4px auto;overflow:visible}
@@ -244,11 +266,11 @@ input.code{box-shadow:0 8px 18px -14px rgba(194,24,91,.6)}
 @keyframes wob{0%,62%,100%{rotate:0deg}68%{rotate:-7deg}74%{rotate:7deg}80%{rotate:-4deg}86%{rotate:0deg}}
 #thread{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,var(--pr),var(--red));transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
 /* heart cursor: transform-only, fine pointers only */
-.cu,.ch{position:fixed;left:0;top:0;z-index:30;pointer-events:none;opacity:0;transition:opacity .25s;will-change:transform}
+.cu,.ch{position:fixed;left:0;top:0;z-index:70;pointer-events:none;opacity:0;transition:opacity .25s;will-change:transform}
 .cu{width:22px;height:22px;margin:-11px;color:var(--red)}.cu svg{display:block;width:100%;height:100%;fill:currentColor}.cu.pen{color:var(--dr)}
 .ch{width:50px;height:50px;margin:-25px;border-radius:50%;background:radial-gradient(circle,rgba(217,108,138,.3),rgba(217,108,138,0) 70%)}
 .cu.show,.ch.show{opacity:1}.cu.off,.ch.off{opacity:0}
-.ping{position:fixed;left:0;top:0;width:36px;height:36px;margin:-18px;border:2px solid var(--pr);border-radius:50%;pointer-events:none;z-index:29;will-change:transform,opacity}
+.ping{position:fixed;left:0;top:0;width:36px;height:36px;margin:-18px;border:2px solid var(--pr);border-radius:50%;pointer-events:none;z-index:69;will-change:transform,opacity}
 html.cur,html.cur *{cursor:none!important}html.cur input{cursor:text!important}
 
 /* =====================================================================
@@ -276,8 +298,10 @@ html.cur,html.cur *{cursor:none!important}html.cur input{cursor:text!important}
 .dz.over{background:var(--pp);border-color:var(--dr)}.dz p{margin:.2em 0}
 .msg{min-height:1.6em;margin:.4em 0;color:var(--t2);font-weight:600}.msg.warn{color:var(--red)}.msg.ok{color:var(--dr)}
 .grid{list-style:none;margin:14px auto;padding:0;max-width:860px;display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:14px}
-.th{position:relative;background:#fff;border-radius:8px;padding:6px 6px 8px;box-shadow:var(--shadow);transform:rotate(var(--r));cursor:grab}
-.th.dragging{opacity:.4}.th canvas{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px}
+.th{position:relative;background:#fff;border-radius:8px;padding:6px 6px 8px;box-shadow:var(--shadow);transform:rotate(var(--r));cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.th.dragging{opacity:.92;z-index:20;cursor:grabbing;transition:none;box-shadow:0 26px 40px -16px rgba(194,24,91,.65);pointer-events:none}
+.th.tg{outline:3px solid var(--dr);outline-offset:2px}
+.th canvas{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;pointer-events:none}
 .th b{position:absolute;top:-8px;left:-8px;width:26px;height:26px;border-radius:50%;background:var(--dr);color:#fff;font:700 13px/26px var(--f-body)}
 .mmg-acts{display:flex;justify-content:space-between;gap:4px;margin-top:6px}
 button.ib{min-height:38px;min-width:38px;padding:0;font-size:15px}
@@ -293,14 +317,14 @@ button.ghost.sel{background:var(--dr);color:#fff}button.ghost.sel::after{border-
 .mp{position:absolute;left:0;top:0;cursor:pointer;touch-action:none;transition:transform .55s var(--spring),opacity .4s}
 .mp.drag{transition:none;cursor:grabbing}
 .has-big .mp:not(.big){opacity:.3}
-.in{position:relative;width:100%;height:100%;background:#fff;border-radius:6px;box-shadow:0 14px 30px -14px rgba(194,24,91,.55),0 2px 6px rgba(68,68,68,.12);transition:box-shadow .3s}
-.in canvas{position:absolute;top:3%;left:3.5%;width:93%;height:85%;display:block;object-fit:cover;border-radius:3px;pointer-events:none;user-select:none;background:var(--pp)}
-.in::after{content:'♥';position:absolute;right:7%;bottom:3.5%;color:var(--pr);font-size:14px;line-height:1}
+.mp>.in{position:relative;width:100%;height:100%;background:#fff;border-radius:6px;box-shadow:0 14px 30px -14px rgba(194,24,91,.55),0 2px 6px rgba(68,68,68,.12);transition:box-shadow .3s}
+.mp>.in canvas{position:absolute;top:3%;left:3.5%;width:93%;height:85%;display:block;object-fit:cover;border-radius:3px;pointer-events:none;user-select:none;background:var(--pp)}
+.mp>.in::after{content:'♥';position:absolute;right:7%;bottom:3.5%;color:var(--pr);font-size:14px;line-height:1}
 .mp.big .in{box-shadow:0 34px 60px -22px rgba(194,24,91,.6)}
 @media(hover:hover){.mp:hover .in{box-shadow:0 24px 40px -16px rgba(194,24,91,.6)}}
-[data-style=cinematic] .in canvas{top:2%;left:2%;width:96%;height:96%}[data-style=cinematic] .in::after{display:none}
+[data-style=cinematic] .mp>.in canvas{top:2%;left:2%;width:96%;height:96%}[data-style=cinematic] .mp>.in::after{display:none}
 [data-style=cinematic] .mp{pointer-events:auto}
-[data-style=wall] .in canvas{height:88%}
+[data-style=wall] .mp>.in canvas{height:88%}
 @media(prefers-reduced-motion:reduce){#mmg *,.mmg-entry{animation:none!important;transition-duration:.01ms!important}}
 .styles button.ghost{display:flex;flex-direction:column;align-items:flex-start;gap:2px;flex:1 1 210px;max-width:260px;min-height:0;padding:10px 14px;border-radius:18px;text-align:left}.styles small{font:500 12px/1.35 var(--f-body);opacity:.85}
 </style></head>
@@ -332,9 +356,14 @@ const PAL = ['#F4C2D7', '#D96C8A', '#C2185B', '#C62828'];
 const app = $('#app');
 const Store = {
   get(k, area = localStorage) { try { return area.getItem(k); } catch (e) { return null; } },
-  set(k, v, area = localStorage) { try { area.setItem(k, v); } catch (e) {} }
+  set(k, v, area = localStorage) { try { area.setItem(k, v); } catch (e) {} },
+  del(k, area = localStorage) { try { area.removeItem(k); } catch (e) {} }
 };
-const State = { ch: 0, busy: false, still: false, unlocked: Store.get('ramya-un', sessionStorage) === '1', sig: Store.get('ramya-sig'), s2: 0, open4: false, p5: '' };
+/* Session behaviour: the unlock and the signature both live in sessionStorage only.
+   They survive a refresh inside the same tab, but a new visit (new tab or browser session)
+   always starts fresh at the door. Any signature saved long-term by an older version is removed. */
+Store.del('ramya-sig');
+const State = { ch: 0, busy: false, still: false, unlocked: Store.get('ramya-un', sessionStorage) === '1', sig: Store.get('ramya-sig', sessionStorage), s2: 0, open4: false, p5: '' };
 State.signed = !!State.sig;
 const Timers = { list: [], later(fn, ms) { const id = setTimeout(fn, ms); this.list.push(id); return id; }, clear() { this.list.splice(0).forEach(clearTimeout); } };
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -434,8 +463,8 @@ document.addEventListener('pointerdown', e => {   /* tiny tap feedback, never on
    ===================================================================== */
 const Scene = (() => {
   const cv = $('#scene'), c = cv.getContext('2d');
-  const INK = ['#E8A1B5', '#D96C8A', '#F4C2D7'], KINDS = ['heart', 'heart', 'heart', 'star', 'star', 'cake', 'balloon', 'gift'];
-  const MOODS = [{ s: .7, a: .55 }, { s: 1.3, a: .85 }, { s: .45, a: .3 }, { s: .6, a: .5 }, { s: 1.1, a: .8 }, { s: .4, a: .28 }, { s: .8, a: .6 }];  /* calmer behind reading chapters */
+  const INK = ['#E8A1B5', '#D96C8A', '#F4C2D7'], KINDS = ['heart', 'heart', 'heart', 'star', 'star', 'star', 'cake', 'cake', 'gift', 'gift', 'balloon'];
+  const MOODS = [{ s: .7, a: .55 }, { s: 1.3, a: .85 }, { s: .45, a: .4 }, { s: .6, a: .58 }, { s: 1.1, a: .85 }, { s: .4, a: .38 }, { s: .8, a: .6 }];  /* calmer behind reading chapters */
   const SIZE = { heart: [9, 20], star: [5, 9], cake: [13, 20], balloon: [12, 18], gift: [12, 17] };
   const rand = (a, b) => a + Math.random() * (b - a), pick = l => l[(Math.random() * l.length) | 0];
   let px = .5, py = .5, gx = .5, gy = .5, w, h, dpr, t = 0, last = 0, raf = 0, mood = { ...MOODS[0] }, goal = MOODS[0], items = [], petals = [];
@@ -466,7 +495,7 @@ const Scene = (() => {
   const start = () => { cancelAnimationFrame(raf); if (RM() || document.hidden) return; last = performance.now(); raf = requestAnimationFrame(frame); };
   function resize() {
     dpr = Math.min(devicePixelRatio || 1, 1.5); w = innerWidth; h = innerHeight; cv.width = w * dpr; cv.height = h * dpr;
-    const want = Math.max(10, Math.min(22, Math.round(w * h / 40000))); while (items.length < want) items.push(make(true)); items.length = Math.min(items.length, want);
+    const want = Math.max(20, Math.min(42, Math.round(w * h / 20000))); while (items.length < want) items.push(make(true)); items.length = Math.min(items.length, want);
     if (RM()) render();
   }
   addEventListener('resize', resize); document.addEventListener('visibilitychange', start); RMQ.addEventListener('change', () => { start(); if (RM()) render(); });
@@ -516,8 +545,11 @@ const ENVELOPE = (thread) => `<span class="env-b"></span><span class="env-l"></s
 const CH = [];
 
 /* ---- Chapter 1 · DOOR ---- */
+/* side decorations: floating party icons plus twinkling confetti, kept to the left and right bands so the text stays clear */
+const DOOR_DECOR = () => [['balloon', 'l1', 0], ['gift', 'r1', -1.5], ['cake', 'l2', -3], ['star', 'r2', -2.2], ['heart', 'l3', -4], ['balloon', 'r3', -.8]].map(([n, c, d]) => `<span class="sd ${c}" aria-hidden="true"><i style="--dl:${d}s">${ICON(n)}</i></span>`).join('')
+  + Array.from({ length: 18 }, (_, i) => { const left = i % 2 ? 2 + (i * 7) % 12 : 86 + (i * 5) % 10, top = 10 + (i * 41) % 80, z = 5 + (i * 3) % 5; return `<span class="cf" aria-hidden="true" style="left:${left}%;top:${top}%;--z:${z}px;--i:${i};--rd:${i % 3 ? '50%' : '2px'};--c:${['var(--sr)', 'var(--pr)', 'var(--red)', 'var(--rp)'][i % 4]}"></span>`; }).join('');
 CH[0] = {
-  render: () => `<div class="sheet seq"><h1>Hey Ramya!</h1><div class="door" id="door" aria-hidden="true"><div class="lf"><span class="rb h"></span><span class="rb v"></span><b class="bow"><s></s><s></s><em></em></b></div></div><p>Someone has a little surprise waiting for you.</p><p>But first, one tiny challenge!</p><p>Can you guess our secret code?</p><p class="hand">Clue: You already know the date 🗓️</p><div class="dots" id="dots">${'<i></i>'.repeat(6)}</div><p><input class="code" id="code" inputmode="numeric" maxlength="6" aria-label="Six digit secret code" autocomplete="off"></p><p id="msg" aria-live="polite" class="hand"></p><p><button class="ghost sm" type="button" id="hintb">Need a hint?</button></p><p id="hintt" aria-live="polite" class="hand"></p><p><button class="red" id="un">UNLOCK THE SURPRISE →</button></p><p class="hand">Made with friendship, memories and a little mischief ❤️</p></div>`,
+  render: () => `<div class="sheet dsheet seq"><div class="bunt" aria-hidden="true">${[...Array(11)].map((_, i) => `<i style="--i:${i};--c:${['var(--sr)', 'var(--pr)', 'var(--red)', 'var(--rp)'][i % 4]}"></i>`).join('')}</div>${DOOR_DECOR()}<h1>Hey Ramya!</h1><span class="sticker hey">HEY RAMYA</span><div class="dw" aria-hidden="true"><i class="aura"></i>${[['✦', -40, 8, 'var(--pr)', 16], ['♥', 118, 30, 'var(--red)', 14], ['✧', -54, 84, 'var(--rp)', 18], ['♥', -28, 126, 'var(--pr)', 12], ['✦', 128, 98, 'var(--dr)', 15], ['✧', 100, -14, 'var(--rp)', 16]].map(([g, x, y, c, z], i) => `<b class="orb" style="left:${x}px;top:${y}px;--c:${c};--s:${z}px;--i:${i}">${g}</b>`).join('')}<div class="door" id="door"><div class="lf"><span class="rb h"></span><span class="rb v"></span><b class="bow"><s></s><s></s><em></em></b></div></div></div><p>Someone has a little surprise waiting for you.</p><p>But first, one tiny challenge!</p><p>Can you guess our secret code?</p><p class="hand">Clue: You already know the date 🗓️</p><div class="dots" id="dots">${'<i></i>'.repeat(6)}<input class="code" id="code" inputmode="numeric" maxlength="6" aria-label="Six digit secret code" autocomplete="off"></div><p class="note">Tap the boxes and type the six digits</p>${dec('✦ ♥ ✦ ♥ ✦')}<p id="msg" aria-live="polite" class="hand"></p><p><button class="ghost sm" type="button" id="hintb">Need a hint?</button></p><p id="hintt" aria-live="polite" class="hand"></p><p><button class="red" id="un">UNLOCK THE SURPRISE →</button></p><p class="hand">Made with friendship, memories and a little mischief ❤️</p></div>`,
   init() {
     const input = $('#code'), box = $('#dots'), msg = $('#msg'), cells = $$('i', box); cells.forEach((x, i) => x.style.setProperty('--i', i));
     const sync = () => { const n = input.value.length; cells.forEach((x, i) => { x.textContent = input.value[i] ? '●' : ''; x.classList.toggle('f', i < n); x.classList.toggle('cur', i === n && document.activeElement === input); }); };
@@ -548,7 +580,7 @@ CH[0] = {
 const WISH = ['Ramya,', 'Sometimes, the best friendships begin in the most unexpected ways. I still remember how we started talking when we were practically strangers. I never knew that those ordinary conversations would slowly become such a meaningful part of my college life.', 'From our random talks and personal conversations to bike rides, silly moments and all those stories you share, you’ve made so many ordinary days memorable.', 'I hope this new year of your life brings you everything that makes you genuinely happy. May you find the courage to chase your dreams, the strength to face every challenge and countless reasons to smile.', 'Never lose your brave and caring nature. The way you try to help people, the way you give importance to others and even your funny, sometimes immature side are all little things that make you who you are.', 'Keep smiling, keep being brave and keep being that same person who can turn an ordinary moment into a memorable one.', 'I hope life gives you beautiful opportunities, genuine people and memories that you’ll always cherish.', 'You deserve happiness, not just on your birthday, but in every little moment of your life.', 'Once again, happiest birthday, Ramya! 🎂🎉', '— With friendship, Bharath ❤️'];
 CH[1] = {
   render: () => State.s2 === 0
-    ? `<div class="sheet seq"><div class="env-intro" aria-hidden="true" style="width:min(220px,64vw);margin:8px auto 18px"><div class="env">${ENVELOPE(false)}</div></div>${dec('✦ ✧ ✦')}<h2 class="hand" style="font-size:1.9em">Wait… where are we going?</h2><p>Welcome to your little birthday universe, Ramya!</p><p><button class="red" onclick="swap(()=>{State.s2=1})">Enter my birthday world ✨</button></p></div>`
+    ? `<div class="sheet seq"><div class="env-intro" aria-hidden="true" style="width:100%;margin:8px auto 18px"><div class="env">${ENVELOPE(false)}</div></div>${dec('✦ ✧ ✦')}<h2 class="hand" style="font-size:1.9em">Wait… where are we going?</h2><p>Welcome to your little birthday universe, Ramya!</p><p><button class="red" onclick="swap(()=>{State.s2=1})">Enter my birthday world ✨</button></p></div>`
     : `<div class="sheet"><div class="seq">${dec('✦ ✧ ✦ ✧ ✦')}${CAKE()}</div><p id="skipw" style="text-align:center;margin:0"><button class="ghost sm" type="button" onclick="CH[1].skip()">Skip animation ⏭</button></p><h1 id="hb" class="pre">HAPPY BIRTHDAY, RAMYA!</h1><div id="gift" class="pre"><button class="bare gift" onclick="CH[1].openGift()" aria-label="Open the gift">${GIFT}</button></div><div id="wish" class="card seq" data-b="150" hidden>${P(WISH)}</div><div id="cont" class="pre">${nextBtn('Continue our journey →')}</div></div>`,
   init() { if (State.s2) this.lightCandles(); },
   lightCandles() {   /* sequence: five candles → burst → heading → gift. Nothing appears all at once. */
@@ -639,7 +671,7 @@ CH[5] = {
     $('#skp').onclick = () => { State.skip6 = true; Nav.update(); go(6); };
     $('#cf').onclick = () => {
       if (!ink) { note.textContent = 'Draw your signature first — or skip signing below.'; Motion.shake(c); return; }
-      State.sig = c.toDataURL('image/png'); Store.set('ramya-sig', State.sig); State.signed = true; State.still = true; draw(); Nav.update(); Motion.haptic(20);
+      State.sig = c.toDataURL('image/png'); Store.set('ramya-sig', State.sig, sessionStorage); State.signed = true; State.still = true; draw(); Nav.update(); Motion.haptic(20);
       setTimeout(() => { Motion.at($('.stamp'), 28, 1.3); Scene.celebrate(); }, 500);
     };
   }
@@ -768,15 +800,26 @@ const Pointer = (() => {
   }
   const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
   const classify = t => t.closest ? t.closest('button,canvas,input,.certwrap') : null;
+  /* sparkle trail: tiny hearts and stars drift off the cursor and fade; distance-throttled and capped */
+  let lx = -999, ly = -999, tn = 0;
+  const trail = (cx, cy, skip) => {
+    if (skip || RM() || Motion.live >= Motion.MAX - 20) return;
+    if (Math.hypot(cx - lx, cy - ly) < 26) return; lx = cx; ly = cy;
+    const L = $('#fx'), e = document.createElement('span'), s = 9 + Math.random() * 9, dx = (Math.random() - .5) * 36, dy = 18 + Math.random() * 30, rot = (Math.random() - .5) * 120;
+    e.style.cssText = `left:${cx}px;top:${cy}px;width:${s}px;height:${s}px;color:${PAL[tn++ % 4]}`;
+    e.innerHTML = ICON(tn % 3 ? 'heart' : 'star'); L.appendChild(e); Motion.live++;
+    e.animate([{ transform: 'translate(-50%,-50%) scale(.3)', opacity: .9 }, { transform: `translate(-50%,-50%) translate(${dx}px,${dy}px) rotate(${rot}deg) scale(1)`, opacity: 0 }],
+      { duration: 650 + Math.random() * 350, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' }).onfinish = () => { e.remove(); Motion.live--; };
+  };
   addEventListener('pointermove', e => {
-    if (e.pointerType !== 'mouse' || (!e.clientX && !e.clientY)) return; Scene.look(e.clientX / innerWidth, e.clientY / innerHeight); if (!active()) return;
+    if (e.pointerType !== 'mouse') return; Scene.look(e.clientX / innerWidth, e.clientY / innerHeight); if (!active()) return;   /* real mouse events only; (0,0) is a valid position */
     tx = e.clientX; ty = e.clientY;
     if (!shown) { shown = true; x = hx = tx; y = hy = ty; root.classList.add('cur'); [heart, halo].forEach(n => n.classList.add('show')); }
     if (e.target !== lastT) {
       lastT = e.target; const hit = classify(e.target), btn = hit && hit.matches('button,.certwrap'), pen = hit && hit.matches('canvas'), inp = hit && hit.matches('input');
       ts = btn ? 1.4 : pen ? .55 : 1; hts = btn ? 1.6 : pen ? .5 : 1; heart.classList.toggle('pen', !!pen); heart.classList.toggle('off', !!inp); halo.classList.toggle('off', !!inp);
     }
-    kick();
+    kick(); trail(e.clientX, e.clientY, lastT && lastT.closest && lastT.closest('canvas,input'));
   }, { passive: true });
   root.addEventListener('mouseleave', () => { shown = false; lastT = null; [heart, halo].forEach(n => n.classList.remove('show')); });
   addEventListener('pointerdown', e => {
@@ -823,7 +866,7 @@ const STYLES = {
   explosion: { label: 'Memory Explosion', desc: 'Photos appear dynamically in a playful composition.',  hint: 'Tap to enlarge · drag photos around', over: 1.1, jitter: .3, rot: 16, drag: true, float: { dx: 4, dy: 4, dr: 1, t: 8000 } },
   wall:      { label: 'Memory Wall', desc: 'Photos are arranged into a memory wall.',       hint: 'Tap a photo to enlarge it', wall: true, over: 1, jitter: 0, rot: 1.5 }
 };
-const S = { photos: [], uid: 0, style: 'polaroid', cards: [], paused: false, autoPaused: false, zTop: 10, busy: false, open: false, opener: null };
+const S = { photos: [], uid: 0, style: 'polaroid', cards: [], paused: false, autoPaused: false, zTop: 10, busy: false, open: false, opener: null, adding: false };
 const T = (x, y, r, s) => `translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };   /* deterministic, so layouts are controlled, not chaotic */
@@ -853,10 +896,11 @@ root.innerHTML = `
   <p id="mmgMsg" class="msg" role="status" aria-live="polite"></p>
   <p><b id="mmgCount">No photos yet</b> &nbsp;<button class="ghost sm" id="mmgClear">Clear all</button></p>
   <ul class="grid" id="mmgGrid" aria-label="Your photos, in order"></ul>
+  <p class="priv" id="mmgTip">To reorder: use the ◀ ▶ buttons, or press and hold a photo (touch) or click and drag it (mouse), then drop it on another photo.</p>
   <p class="hand">Pick a style</p>
   <div class="styles" id="mmgStyles" role="radiogroup" aria-label="Animation style"></div>
   <p><button class="red" id="mmgStart" disabled>LET THE MAGIC BEGIN</button></p>
-  <p class="priv" id="mmgPriv">🔒 Your photos are processed inside this browser. They aren’t uploaded to a server.</p>
+  <p class="priv" id="mmgPriv">🔒 Your photos stay on this device and aren’t uploaded to any server. They are held only temporarily in this browser’s memory and are not saved, so they will be lost if you refresh or close this page.</p>
 </section>
 <section class="mmg-s" data-s="stage" hidden>
   <div class="mmg-stage" id="mmgStage" role="group" aria-label="Your animated memory gallery"><p class="mmg-hint" id="mmgHint"></p></div>
@@ -879,16 +923,18 @@ function show(name) {
 }
 
 /* ---- 4 · photo management ----
-   Each photo is decoded in the browser into two small canvases (thumbnail + display copy, max 1400px).
-   No blob:/object URLs are used, so previews can't be blocked by a page's image policy, and large
-   photos are downsized instead of being held at full resolution. Nothing leaves the device. */
-const VIEW_MAX = 1400, THUMB_MAX = 320;
+   Each photo is decoded once in the browser into two small canvases (thumbnail + display copy, max 1200px).
+   The thumbnail is made from the already-reduced display copy, so the original is never processed twice.
+   No blob:/object URLs are used, so previews can't be blocked by a page's image policy.
+   Photos live only in memory: they are released when removed or cleared, and lost on refresh. */
+const VIEW_MAX = 1200, THUMB_MAX = 320;
 function scaled(src, w, h, max) {
   const k = Math.min(1, max / Math.max(w, h)), c = document.createElement('canvas');
   c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
   c.getContext('2d').drawImage(src, 0, 0, c.width, c.height); return c;
 }
 const fkey = f => `${f.name}|${f.size}|${f.lastModified}`;
+const release = p => { [p.view, p.thumb].forEach(c => { if (c) { c.width = c.height = 0; } }); };   /* hand canvas memory back right away */
 async function decode(file) {
   let src, w, h, done = () => {};
   if (window.createImageBitmap) { try { src = await createImageBitmap(file); w = src.width; h = src.height; done = () => src.close(); } catch (e) { src = null; } }
@@ -896,33 +942,41 @@ async function decode(file) {
     const url = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => no(r.error); r.readAsDataURL(file); });
     src = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('decode')); i.src = url; }); w = src.naturalWidth; h = src.naturalHeight;
   }
-  if (!w || !h) throw new Error('empty');
-  const view = scaled(src, w, h, VIEW_MAX), thumb = scaled(view, view.width, view.height, THUMB_MAX); done();
-  return { view, thumb };
+  try {
+    if (!w || !h) throw new Error('empty');
+    const view = scaled(src, w, h, VIEW_MAX), thumb = scaled(view, view.width, view.height, THUMB_MAX);
+    return { view, thumb };
+  } finally { done(); }
 }
 function say(msg, kind) { const m = q('#mmgMsg'); m.textContent = msg; m.className = 'msg ' + (kind || ''); }
 async function addFiles(list) {
   const files = [...list];
   if (!files.length) return say('No photos were selected.', 'warn');
+  if (S.adding) return say('Still adding your last photos — one moment…', 'warn');
+  S.adding = true; q('#mmgStart').disabled = true;
   let added = 0, bad = 0, big = 0, over = 0, dup = 0; const unread = [];
-  say(`Adding ${files.length} photo${files.length > 1 ? 's' : ''}…`);
-  for (const f of files) {
-    const ok = OK_TYPES.includes(f.type) || (!f.type && EXT.test(f.name));
-    if (!ok) { bad++; continue; }
-    if (f.size > MAX_BYTES) { big++; continue; }
-    if (S.photos.some(p => p.key === fkey(f))) { dup++; continue; }
-    if (S.photos.length >= MAX_PHOTOS) { over++; continue; }
-    try { const d = await decode(f); S.photos.push({ id: 'p' + (++S.uid), file: f, key: fkey(f), view: d.view, thumb: d.thumb }); added++; } catch (e) { unread.push(f.name); }
-  }
+  try {
+    for (let k = 0; k < files.length; k++) {
+      const f = files[k];
+      const ok = OK_TYPES.includes(f.type) || (!f.type && EXT.test(f.name));
+      if (!ok) { bad++; continue; }
+      if (f.size > MAX_BYTES) { big++; continue; }
+      if (S.photos.some(p => p.key === fkey(f))) { dup++; continue; }
+      if (S.photos.length >= MAX_PHOTOS) { over++; continue; }
+      say(`Adding photo ${k + 1} of ${files.length}…`);
+      await sleep(16);                       /* one photo at a time, yielding to the browser so the page never freezes */
+      if (!S.open) return;                   /* gallery was closed mid-upload: stop quietly */
+      try { const d = await decode(f); S.photos.push({ id: 'p' + (++S.uid), file: f, key: fkey(f), view: d.view, thumb: d.thumb }); added++; } catch (e) { unread.push(f.name); }
+    }
+  } finally { S.adding = false; renderGrid(); }
   const notes = [bad && `${bad} unsupported file${bad > 1 ? 's' : ''} skipped (use JPG, PNG or WEBP)`, big && `${big} too large (max 30 MB)`, dup && `${dup} already added`, unread.length && `couldn’t read ${unread.length} file${unread.length > 1 ? 's' : ''} (${unread.slice(0, 2).join(', ')}${unread.length > 2 ? '…' : ''})`, over && `limit of ${MAX_PHOTOS} photos reached`].filter(Boolean);
   say(added ? `Added ${added} photo${added > 1 ? 's' : ''}.${notes.length ? ' ' + notes.join('; ') + '.' : ''}` : notes.join('; ') + '.', notes.length ? 'warn' : 'ok');
-  renderGrid();
 }
 function removePhoto(id) {
   const i = S.photos.findIndex(p => p.id === id); if (i < 0) return;
-  S.photos.splice(i, 1); renderGrid();
+  release(S.photos[i]); S.photos.splice(i, 1); renderGrid();
 }
-function clearPhotos() { S.photos = []; renderGrid(); }
+function clearPhotos() { S.photos.forEach(release); S.photos = []; renderGrid(); }
 function movePhoto(id, to) {
   const i = S.photos.findIndex(p => p.id === id); if (i < 0) return;
   const [p] = S.photos.splice(i, 1); S.photos.splice(clamp(to, 0, S.photos.length), 0, p);
@@ -936,7 +990,7 @@ function iconBtn(label, aria, act, id, disabled) {
 function renderGrid(focus) {
   const g = q('#mmgGrid'), n = S.photos.length; g.replaceChildren();
   S.photos.forEach((p, i) => {
-    const li = document.createElement('li'); li.className = 'th'; li.draggable = true; li.dataset.id = p.id; li.style.setProperty('--r', ((i * 37 % 7) - 3) * .7 + 'deg');
+    const li = document.createElement('li'); li.className = 'th'; li.dataset.id = p.id; li.style.setProperty('--r', ((i * 37 % 7) - 3) * .7 + 'deg');
     const img = p.thumb; img.setAttribute('role', 'img'); img.setAttribute('aria-label', `Photo ${i + 1}: ${p.file.name}`); img.draggable = false;
     const num = document.createElement('b'); num.textContent = i + 1; num.setAttribute('aria-hidden', 'true');
     const acts = document.createElement('div'); acts.className = 'mmg-acts';
@@ -944,14 +998,13 @@ function renderGrid(focus) {
     li.append(num, img, acts); g.append(li);
   });
   q('#mmgCount').textContent = n ? `${n} of ${MAX_PHOTOS} photos added` : `No photos yet (up to ${MAX_PHOTOS}, 30 MB each)`;
-  q('#mmgStart').disabled = !n; q('#mmgClear').disabled = !n;
+  q('#mmgStart').disabled = !n || S.adding; q('#mmgClear').disabled = !n;
   if (focus) {
     const base = `[data-id="${focus.id}"]`;
     const t = g.querySelector(`${base}[data-act="${focus.act}"]:not(:disabled)`) || g.querySelector(`${base}[data-act]:not(:disabled)`);
     if (t) t.focus();
   }
 }
-let dragId = null;
 const hasFiles = e => e.dataTransfer && [...e.dataTransfer.types].includes('Files');
 function confirmTap(btn, label, action) {   /* two-step tap so nothing is deleted by accident */
   if (btn.dataset.arm) { clearTimeout(btn._t); delete btn.dataset.arm; btn.textContent = btn.dataset.orig; return action(); }
@@ -966,19 +1019,51 @@ function initUpload() {
   root.addEventListener('dragover', e => { if (hasFiles(e)) { e.preventDefault(); dz.classList.add('over'); } });
   root.addEventListener('dragleave', e => { if (!e.relatedTarget) dz.classList.remove('over'); });
   root.addEventListener('drop', e => { if (hasFiles(e)) { e.preventDefault(); dz.classList.remove('over'); if (!q('[data-s=upload]').hidden) addFiles(e.dataTransfer.files); } });
-  g.addEventListener('click', e => {      /* move / remove buttons: the touch-friendly way to reorder */
+  g.addEventListener('click', e => {      /* move / remove buttons: the always-available way to reorder */
     const b = e.target.closest('button[data-act]'); if (!b) return;
     const id = b.dataset.id, i = S.photos.findIndex(p => p.id === id);
     if (b.dataset.act === 'del') { removePhoto(id); say('Photo removed.'); }
     else { movePhoto(id, i + (b.dataset.act === 'left' ? -1 : 1)); renderGrid({ id, act: b.dataset.act }); }
   });
-  g.addEventListener('dragstart', e => { const li = e.target.closest('.th'); if (!li) return; dragId = li.dataset.id; li.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', dragId); });
-  g.addEventListener('dragover', e => { if (dragId) e.preventDefault(); });
-  g.addEventListener('drop', e => {
-    const li = e.target.closest('.th'); if (!dragId || !li) return; e.preventDefault(); e.stopPropagation();
-    movePhoto(dragId, S.photos.findIndex(p => p.id === li.dataset.id)); renderGrid();
+
+  /* pointer-based reordering: one code path for mouse, pen and touch.
+     Mouse/pen: drag after moving a few pixels. Touch: press and hold ~0.3s, so normal swipes still scroll the page.
+     The photo follows the finger; the photo under it is highlighted; releasing drops it there. */
+  let pd = null;
+  const endDrag = commit => {
+    if (!pd) return; const d = pd; pd = null; clearTimeout(d.timer);
+    d.li.classList.remove('dragging'); d.li.style.transform = ''; d.li.style.zIndex = '';
+    g.querySelectorAll('.tg').forEach(n => n.classList.remove('tg'));
+    try { d.li.releasePointerCapture(d.pid); } catch (e) {}
+    if (commit && d.active && d.target) { movePhoto(d.id, S.photos.findIndex(p => p.id === d.target)); renderGrid(); }
+  };
+  const activate = () => {
+    if (!pd || pd.active) return; pd.active = true; pd.li.classList.add('dragging');
+    try { pd.li.setPointerCapture(pd.pid); } catch (e) {}
+    try { navigator.vibrate && !RM() && navigator.vibrate(10); } catch (e) {}
+  };
+  g.addEventListener('pointerdown', e => {
+    const li = e.target.closest('.th'); if (!li || pd || e.target.closest('button') || (e.pointerType === 'mouse' && e.button > 0)) return;
+    pd = { li, id: li.dataset.id, pid: e.pointerId, x: e.clientX, y: e.clientY, active: false, touch: e.pointerType !== 'mouse', timer: 0, target: null };
+    if (pd.touch) pd.timer = setTimeout(activate, 300);
   });
-  g.addEventListener('dragend', () => { dragId = null; g.querySelectorAll('.dragging').forEach(n => n.classList.remove('dragging')); });
+  g.addEventListener('pointermove', e => {
+    if (!pd || e.pointerId !== pd.pid) return;
+    const dx = e.clientX - pd.x, dy = e.clientY - pd.y;
+    if (!pd.active) {
+      if (Math.hypot(dx, dy) > (pd.touch ? 10 : 5)) { if (pd.touch) endDrag(false); else activate(); }   /* touch moved before the hold finished = the user is scrolling */
+      return;
+    }
+    pd.li.style.transform = `translate(${dx}px,${dy}px) scale(1.06)`;
+    const hit = document.elementsFromPoint(e.clientX, e.clientY).map(n => n.closest && n.closest('.th')).find(n => n && n !== pd.li);
+    g.querySelectorAll('.tg').forEach(n => n.classList.remove('tg'));
+    if (hit) hit.classList.add('tg'); pd.target = hit ? hit.dataset.id : null;
+  });
+  g.addEventListener('pointerup', e => { if (pd && e.pointerId === pd.pid) endDrag(true); });
+  g.addEventListener('pointercancel', e => { if (pd && e.pointerId === pd.pid) endDrag(false); });
+  g.addEventListener('touchmove', e => { if (pd && pd.active && e.cancelable) e.preventDefault(); }, { passive: false });   /* only blocks scrolling while a photo is actually being dragged */
+  g.addEventListener('contextmenu', e => { if (e.target.closest('.th')) e.preventDefault(); });
+  g.addEventListener('dragstart', e => e.preventDefault());
   q('#mmgClear').onclick = e => confirmTap(e.currentTarget, 'Tap again to clear all', () => { clearPhotos(); say('All photos cleared.'); });
 }
 
